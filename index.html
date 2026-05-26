@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A1612">
+<title>Charlot — Artigiani della Pizza · Praia a Mare</title>
+<meta name="description" content="Pizzeria gourmet a Praia a Mare. Tra tradizione e innovazione, materie prime calabresi, riconosciuta da 50 Top Pizza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo/logo.jpg">
+<style>
+:root{
+  --ink:        oklch(0.16 0.012 60);
+  --ink-2:      oklch(0.22 0.010 60);
+  --ink-3:      oklch(0.28 0.010 60);
+  --paper:      oklch(0.96 0.018 78);
+  --paper-2:    oklch(0.93 0.022 78);
+  --sage:       oklch(0.50 0.045 175);
+  --sage-2:     oklch(0.36 0.040 175);
+  --oak:        oklch(0.74 0.085 75);
+  --crust:      oklch(0.78 0.115 70);
+  --ember:      oklch(0.55 0.180 32);
+  --ember-glow: oklch(0.55 0.180 32 / 0.35);
+  --ink-text:   oklch(0.94 0.010 78);
+  --paper-text: oklch(0.22 0.012 60);
+  --ash:        oklch(0.48 0.008 60);
+  --hairline:   oklch(0.30 0.008 60 / 0.22);
+  --hairline-light: oklch(0.30 0.008 60 / 0.10);
+
+  --t-eyebrow:  0.78rem;
+  --t-body:     1.05rem;
+  --t-lead:     1.30rem;
+  --t-h3:       clamp(1.4rem, 2.2vw, 1.85rem);
+  --t-h2:       clamp(2rem, 4vw, 2.75rem);
+  --t-h1:       clamp(2.75rem, 6vw, 4.5rem);
+  --t-hero:     clamp(4.5rem, 14vw, 11rem);
+  --t-stat:     clamp(3rem, 7vw, 5.25rem);
+
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --section-tight:  88px;
+  --section-mid:    120px;
+  --section-wide:   160px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Inter",ui-sans-serif,system-ui,sans-serif;
+  font-size:var(--t-body);
+  line-height:1.65;
+  color:var(--paper-text);
+  background:var(--paper);
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+
+/* ====== TYPOGRAPHY ATOMS ====== */
+.eyebrow{
+  font-family:"Inter Tight",sans-serif;
+  font-size:var(--t-eyebrow);
+  font-weight:600;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+  display:inline-flex;align-items:center;gap:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:8px;height:8px;border-radius:50%;
+  background:var(--ember);
+  display:inline-block;
+}
+.eyebrow.on-ink{color:var(--ink-text);opacity:.85}
+
+.script{
+  font-family:"Cormorant Garamond",ui-serif,Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:-0.012em;
+  line-height:1;
+}
+
+.h2{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:var(--t-h2);
+  line-height:1.08;
+  letter-spacing:-0.01em;
+}
+.h1{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:var(--t-h1);
+  line-height:1.04;
+  letter-spacing:-0.015em;
+}
+
+/* ====== CTA ====== */
+.cta-row{display:inline-flex;gap:16px;flex-wrap:wrap}
+.cta{
+  font-family:"Inter Tight",sans-serif;
+  font-weight:600;
+  font-size:0.86rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding:18px 32px;
+  display:inline-flex;align-items:center;gap:12px;
+  transition:transform .35s var(--ease-out-quart),background .35s var(--ease-out-quart),color .35s var(--ease-out-quart),box-shadow .45s var(--ease-out-expo);
+  cursor:pointer;
+  border:1px solid transparent;
+  border-radius:0;
+  white-space:nowrap;
+}
+.cta--ember{
+  background:var(--ember);
+  color:var(--paper);
+  box-shadow:0 0 0 0 var(--ember-glow);
+}
+.cta--ember:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 40px -16px var(--ember-glow);
+}
+.cta--ghost{
+  border-color:currentColor;
+  color:inherit;
+  background:transparent;
+}
+.cta--ghost:hover{
+  background:currentColor;
+  color:var(--ink);
+}
+.cta--ghost.on-ink:hover{color:var(--ink)}
+.cta::after{
+  content:"→";
+  font-family:"Inter",sans-serif;
+  font-weight:400;
+  letter-spacing:0;
+  transition:transform .35s var(--ease-out-expo);
+}
+.cta:hover::after{transform:translateX(4px)}
+
+/* ====== REVEAL ====== */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .9s var(--ease-out-quart),transform .9s var(--ease-out-quart);
+}
+[data-reveal].is-in{opacity:1;transform:none}
+[data-reveal-stagger] > *{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .8s var(--ease-out-quart),transform .8s var(--ease-out-quart);
+}
+[data-reveal-stagger].is-in > *{opacity:1;transform:none}
+[data-reveal-stagger].is-in > *:nth-child(1){transition-delay:0ms}
+[data-reveal-stagger].is-in > *:nth-child(2){transition-delay:80ms}
+[data-reveal-stagger].is-in > *:nth-child(3){transition-delay:160ms}
+[data-reveal-stagger].is-in > *:nth-child(4){transition-delay:240ms}
+[data-reveal-stagger].is-in > *:nth-child(5){transition-delay:320ms}
+[data-reveal-stagger].is-in > *:nth-child(6){transition-delay:400ms}
+[data-reveal-stagger].is-in > *:nth-child(7){transition-delay:480ms}
+[data-reveal-stagger].is-in > *:nth-child(8){transition-delay:560ms}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  [data-reveal],[data-reveal-stagger] > *{opacity:1!important;transform:none!important}
+}
+@media print{
+  [data-reveal],[data-reveal-stagger] > *{opacity:1!important;transform:none!important}
+  .nav,.hero__scroll{display:none!important}
+}
+/* JS-disabled fallback */
+.no-js [data-reveal],
+.no-js [data-reveal-stagger] > *{opacity:1!important;transform:none!important}
+
+/* ====== NAV ====== */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:50;
+  padding:22px clamp(20px, 4vw, 56px);
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--ink-text);
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.78rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  font-weight:600;
+  transition:background .35s var(--ease-out-quart),color .35s var(--ease-out-quart),backdrop-filter .35s var(--ease-out-quart);
+  mix-blend-mode:difference;
+}
+.nav__brand{display:flex;align-items:center;gap:14px}
+.nav__brand .script{font-size:1.6rem;text-transform:none;letter-spacing:0}
+.nav__links{display:flex;gap:32px}
+.nav__links a{opacity:.75;transition:opacity .25s}
+.nav__links a:hover{opacity:1}
+.nav__right{display:flex;align-items:center;gap:20px}
+.lang-toggle{display:inline-flex;align-items:center;gap:6px;font-family:"Inter Tight",sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.18em}
+.lang-toggle__btn{background:none;border:0;color:inherit;cursor:pointer;padding:4px 2px;font:inherit;letter-spacing:inherit;opacity:.45;transition:opacity .25s}
+.lang-toggle__btn.is-active{opacity:1;border-bottom:1px solid currentColor}
+.lang-toggle__btn:hover{opacity:.85}
+.lang-toggle__sep{opacity:.3}
+@media (max-width:760px){.nav__links{display:none}.nav__right{gap:14px}}
+
+/* ====== HERO ====== */
+.hero{
+  position:relative;
+  min-height:100svh;
+  background:var(--ink);
+  color:var(--ink-text);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  padding:clamp(20px, 4vw, 56px);
+  padding-top:120px;
+}
+.hero__bg{
+  position:absolute;inset:0;
+  background-image:url("assets/photos/03_new_look_interior.jpg");
+  background-size:cover;
+  background-position:center 55%;
+  filter:brightness(.62) contrast(1.05) saturate(1.05);
+  z-index:0;
+  transform:scale(1.05);
+}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(110% 75% at 50% 48%,transparent 0%,oklch(0.10 0.012 60 / 0.42) 60%,oklch(0.10 0.012 60 / 0.82) 100%),
+    linear-gradient(180deg, oklch(0.10 0.012 60 / 0.50) 0%, oklch(0.10 0.012 60 / 0.15) 25%, oklch(0.10 0.012 60 / 0.15) 55%, oklch(0.10 0.012 60 / 0.85) 100%);
+}
+.hero__grain{
+  position:absolute;inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.08;
+  mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,235,200,.6) 0.5px, transparent 1px),
+    radial-gradient(rgba(255,255,255,.4) 0.4px, transparent 0.9px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 2px 2px;
+}
+.hero__inner{
+  position:relative;z-index:2;
+  flex:1;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  gap:40px;
+}
+.hero__eyebrow{justify-self:center;margin-top:8px}
+.hero__center{
+  align-self:center;
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:36px;
+}
+.hero__wordmark{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:var(--t-hero);
+  line-height:0.9;
+  letter-spacing:-0.04em;
+  color:var(--paper);
+  text-shadow:0 4px 80px rgba(0,0,0,.5);
+}
+.hero__sub{
+  font-family:"Inter Tight",sans-serif;
+  font-weight:500;
+  font-size:0.84rem;
+  letter-spacing:0.42em;
+  text-transform:uppercase;
+  color:var(--oak);
+  margin-top:-8px;
+}
+.hero__tagline{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.2rem, 2.4vw, 1.65rem);
+  color:var(--paper);
+  opacity:.96;
+  max-width:36ch;
+  line-height:1.4;
+  text-shadow:0 2px 24px rgba(0,0,0,.75);
+}
+.hero__cta{margin-top:8px}
+.hero__foot{
+  display:flex;justify-content:space-between;align-items:end;
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.74rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ink-text);
+  opacity:.7;
+}
+.hero__foot a{transition:opacity .25s,color .25s}
+.hero__foot a:hover{color:var(--ember);opacity:1}
+.hero__foot__phone{display:flex;flex-direction:column;gap:6px}
+.hero__foot__phone strong{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.4rem;
+  font-weight:500;
+  letter-spacing:0;
+  color:var(--paper);
+  text-transform:none;
+  opacity:1;
+}
+.hero__foot__social{display:flex;gap:24px;align-items:end}
+.hero__scroll{
+  position:absolute;
+  bottom:24px;left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.7rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--ink-text);
+  opacity:.5;
+  animation:scrollHint 2.4s ease-in-out infinite;
+}
+@keyframes scrollHint{
+  0%,100%{transform:translateX(-50%) translateY(0);opacity:.4}
+  50%{transform:translateX(-50%) translateY(6px);opacity:.7}
+}
+@media (max-width:640px){
+  .hero__foot{flex-direction:column;align-items:start;gap:18px}
+  .hero__scroll{display:none}
+}
+
+/* ====== SECTION BASE ====== */
+section{position:relative}
+.wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 clamp(20px, 4vw, 56px);
+}
+
+/* ====== MANIFESTO ====== */
+.manifesto{
+  background:var(--paper);
+  padding:var(--section-wide) 0;
+}
+.manifesto__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+  align-items:start;
+}
+@media (min-width:880px){
+  .manifesto__grid{
+    grid-template-columns:1.25fr 1fr;
+    grid-template-areas:"quote image" "body image";
+    column-gap:80px;
+    row-gap:56px;
+  }
+  .manifesto__quote-wrap{grid-area:quote}
+  .manifesto__body{grid-area:body;max-width:none}
+  .manifesto__img{grid-area:image;align-self:stretch;height:100%;min-height:520px}
+}
+.manifesto__img{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+}
+.manifesto__img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05) contrast(1.03);
+}
+.manifesto__img::before{
+  content:"";
+  position:absolute;
+  left:-22px;top:-22px;
+  width:55%;height:55%;
+  background:var(--sage);
+  z-index:-1;
+  opacity:.9;
+}
+.manifesto__img::after{
+  content:"";
+  position:absolute;
+  right:-22px;bottom:-22px;
+  width:40%;height:30%;
+  border:1px solid var(--ember);
+  z-index:-1;
+}
+.manifesto__img-caption{
+  position:absolute;
+  left:18px;bottom:18px;
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.68rem;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:var(--paper);
+  background:oklch(0.16 0.012 60 / 0.78);
+  padding:8px 12px;
+  backdrop-filter:blur(6px);
+}
+.manifesto__quote{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.85rem, 3.6vw, 3rem);
+  line-height:1.12;
+  letter-spacing:-0.012em;
+  color:var(--paper-text);
+  position:relative;
+  padding-left:0;
+}
+.manifesto__quote .accent{color:var(--ember)}
+.manifesto__quote::before{
+  content:"“";
+  position:absolute;
+  top:-0.4em;left:-0.3em;
+  font-size:1.3em;
+  color:var(--ember);
+  opacity:.18;
+  line-height:1;
+}
+.manifesto__body{
+  display:flex;flex-direction:column;gap:20px;
+  font-size:1.05rem;
+  line-height:1.65;
+  color:var(--paper-text);
+  opacity:.85;
+  max-width:52ch;
+}
+.manifesto__body p:first-of-type{font-size:1.2rem;line-height:1.55;opacity:.95}
+.manifesto__meta{
+  margin-top:24px;
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--hairline);
+  padding-top:24px;
+  gap:24px;
+}
+.manifesto__meta dt{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.72rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-bottom:4px;
+}
+.manifesto__meta dd{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.4rem;
+  font-weight:500;
+  color:var(--paper-text);
+}
+
+/* ====== PIZZE — BENTO ====== */
+.pizze{
+  background:var(--paper-2);
+  padding:var(--section-mid) 0 var(--section-wide);
+}
+.pizze__head{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:32px;
+  align-items:end;
+  margin-bottom:64px;
+}
+@media (min-width:960px){.pizze__head{grid-template-columns:auto 1fr auto;gap:48px}}
+.pizze__title{max-width:18ch}
+.pizze__intro{
+  max-width:48ch;
+  font-size:var(--t-lead);
+  color:var(--paper-text);
+  opacity:.78;
+}
+.bento{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-auto-flow:dense;
+  gap:16px;
+}
+@media (min-width:760px){.bento{grid-template-columns:repeat(4,1fr);gap:20px}}
+@media (min-width:1100px){
+  .bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;gap:24px}
+}
+
+.tile{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:var(--ink);
+  cursor:pointer;
+}
+/* mobile (2 col) */
+.tile--hero{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+/* tablet (4 col) */
+@media (min-width:760px){
+  .tile--hero{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .tile--wide{grid-column:span 2;aspect-ratio:2/1}
+  .tile--tall{grid-row:span 2;aspect-ratio:1/2}
+}
+/* desktop (6 col) — explicit row height, all tiles fill cells */
+@media (min-width:1100px){
+  .tile{aspect-ratio:auto;height:100%}
+  .tile--hero{grid-column:span 3;grid-row:span 2}
+  .tile--tall{grid-column:span 1;grid-row:span 2}
+  .tile--wide{grid-column:span 2;grid-row:span 1}
+}
+.tile__img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 1.4s var(--ease-out-expo),filter .8s var(--ease-out-quart);
+  filter:saturate(1.05) contrast(1.02);
+}
+.tile:hover .tile__img{transform:scale(1.06);filter:saturate(1.15) contrast(1.05)}
+.tile__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,rgba(20,16,12,.85) 100%);
+  pointer-events:none;
+}
+.tile__body{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:clamp(16px, 2.4vw, 28px);
+  color:var(--paper);
+  z-index:2;
+}
+.tile__name{
+  font-family:"Inter Tight",sans-serif;
+  font-weight:700;
+  font-size:0.95rem;
+  letter-spacing:0.10em;
+  text-transform:uppercase;
+  display:inline-block;
+  position:relative;
+  padding-bottom:6px;
+  line-height:1.2;
+}
+@media (min-width:1100px){
+  .tile__name{font-size:0.86rem;letter-spacing:0.06em}
+  .tile--wide .tile__name{font-size:1.1rem;letter-spacing:0.12em}
+  .tile--hero .tile__name{font-size:1.85rem;letter-spacing:0.08em}
+  .tile:not(.tile--wide):not(.tile--hero):not(.tile--tall) .tile__body{padding:14px 16px}
+  .tile--tall .tile__body{padding:18px}
+}
+.tile__name::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;
+  height:2px;background:var(--ember);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .55s var(--ease-out-expo);
+}
+.tile:hover .tile__name::after{transform:scaleX(1)}
+.tile__desc{
+  font-family:"Inter",sans-serif;
+  font-size:0.85rem;
+  line-height:1.45;
+  margin-top:10px;
+  opacity:.85;
+  max-width:38ch;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .55s var(--ease-out-expo),margin-top .35s var(--ease-out-expo),opacity .35s;
+}
+.tile:hover .tile__desc{max-height:7em;margin-top:10px}
+.tile--hero .tile__name{font-size:clamp(1.4rem,2.6vw,2rem)}
+.tile--hero .tile__desc{max-height:6em;margin-top:14px}
+.tile__crown{
+  position:absolute;
+  top:18px;left:18px;
+  z-index:2;
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.66rem;
+  font-weight:700;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--ember);
+  background:var(--ink);
+  padding:6px 10px;
+}
+
+/* ====== ATELIER ====== */
+.atelier{
+  background:var(--paper);
+  padding:var(--section-mid) 0;
+}
+.atelier__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+  align-items:center;
+}
+@media (min-width:960px){
+  .atelier__grid{grid-template-columns:1.15fr 1fr;gap:96px}
+}
+.atelier__img{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+}
+.atelier__img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05);
+}
+.atelier__img::after{
+  content:"";
+  position:absolute;
+  right:-24px;bottom:-24px;
+  width:60%;height:60%;
+  background:var(--sage);
+  z-index:-1;
+}
+.atelier__body{display:flex;flex-direction:column;gap:24px}
+.atelier__body p{font-size:var(--t-lead);max-width:46ch;color:var(--paper-text);opacity:.85}
+.atelier__credit{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.78rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+  border-top:1px solid var(--hairline);
+  padding-top:24px;
+  margin-top:8px;
+}
+.atelier__credit strong{color:var(--paper-text);font-weight:600;opacity:1}
+
+/* ====== AWARDS ====== */
+.awards{
+  background:var(--ink);
+  color:var(--ink-text);
+  padding:var(--section-wide) 0;
+  position:relative;
+  overflow:hidden;
+}
+.awards::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--oak),transparent);
+  opacity:.4;
+}
+.awards__head{
+  text-align:center;
+  margin-bottom:80px;
+  display:flex;flex-direction:column;align-items:center;gap:24px;
+}
+.awards__head .h1{color:var(--paper);max-width:14ch}
+.awards__head .h1 em{color:var(--ember);font-style:italic}
+.awards__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:64px;
+  text-align:center;
+}
+@media (min-width:760px){.awards__grid{grid-template-columns:repeat(3,1fr);gap:32px}}
+.stat{display:flex;flex-direction:column;align-items:center;gap:14px}
+.stat__num{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:var(--t-stat);
+  line-height:1;
+  color:var(--paper);
+  letter-spacing:-0.02em;
+}
+.stat__num .suffix{
+  font-size:0.55em;
+  color:var(--oak);
+  margin-left:4px;
+}
+.stat__label{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.78rem;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:var(--ink-text);
+  opacity:.7;
+}
+.stat__sub{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  color:var(--oak);
+  font-size:1.15rem;
+  margin-top:-4px;
+}
+
+/* ====== VISIT ====== */
+.visit{
+  background:var(--paper);
+  padding:var(--section-mid) 0;
+}
+.visit__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+}
+@media (min-width:960px){.visit__grid{grid-template-columns:1fr 1.1fr;gap:96px;align-items:start}}
+.visit__info{display:flex;flex-direction:column;gap:40px}
+.visit__address{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(1.6rem, 3vw, 2.4rem);
+  line-height:1.25;
+  color:var(--paper-text);
+}
+.visit__address a{
+  border-bottom:1px solid var(--hairline);
+  transition:border-color .35s;
+}
+.visit__address a:hover{border-color:var(--ember)}
+.visit__details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+}
+.visit__details dt{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.72rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-bottom:6px;
+}
+.visit__details dd{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.35rem;
+  font-weight:500;
+  color:var(--paper-text);
+  line-height:1.35;
+}
+.visit__details dd a:hover{color:var(--ember)}
+.visit__cta{display:flex;flex-direction:column;gap:14px;align-items:start}
+.visit__map{
+  aspect-ratio:16/9;
+  overflow:hidden;
+  position:relative;
+  border:1px solid var(--hairline);
+  margin-top:64px;
+}
+.visit__map iframe{width:100%;height:100%;border:0;filter:saturate(.8) contrast(.95)}
+
+/* ====== BOOKING FORM ====== */
+.form{
+  background:var(--ink);
+  color:var(--ink-text);
+  padding:48px clamp(28px, 4vw, 48px);
+  display:flex;flex-direction:column;gap:24px;
+  position:relative;
+  overflow:hidden;
+}
+.form::before{
+  content:"";
+  position:absolute;left:0;top:0;
+  width:48px;height:48px;
+  border-top:2px solid var(--ember);
+  border-left:2px solid var(--ember);
+}
+.form::after{
+  content:"";
+  position:absolute;right:0;bottom:0;
+  width:48px;height:48px;
+  border-bottom:2px solid var(--ember);
+  border-right:2px solid var(--ember);
+}
+.form__head{
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:8px;
+}
+.form__title{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(1.8rem, 3vw, 2.4rem);
+  color:var(--paper);
+  line-height:1.1;
+}
+.form__title em{color:var(--ember);font-style:italic}
+.form__sub{
+  font-family:"Inter",sans-serif;
+  font-size:0.92rem;
+  color:var(--ink-text);
+  opacity:.7;
+  max-width:42ch;
+}
+.form__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+@media (min-width:520px){
+  .form__grid{grid-template-columns:1fr 1fr;gap:18px 20px}
+  .form__row--full{grid-column:1/-1}
+}
+.field{
+  display:flex;flex-direction:column;gap:6px;
+  position:relative;
+}
+.field label{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.68rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--oak);
+  font-weight:600;
+}
+.field input,.field select,.field textarea{
+  font-family:"Inter",sans-serif;
+  font-size:1rem;
+  color:var(--paper);
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--hairline);
+  padding:10px 0 12px;
+  border-radius:0;
+  outline:none;
+  transition:border-color .35s var(--ease-out-quart);
+  width:100%;
+  -webkit-appearance:none;appearance:none;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-text);opacity:.4}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember)}
+.field select{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23E0A56F' stroke-width='1.5' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 4px center;
+  padding-right:24px;
+  cursor:pointer;
+}
+.field select option{background:var(--ink);color:var(--paper)}
+.field textarea{resize:vertical;min-height:88px;font-family:"Inter",sans-serif}
+.field input[type="date"],.field input[type="time"]{
+  color-scheme:dark;
+  cursor:pointer;
+}
+.form__actions{
+  display:flex;flex-direction:column;gap:14px;
+  margin-top:8px;
+}
+.form__notice{
+  font-family:"Inter",sans-serif;
+  font-size:0.8rem;
+  color:var(--ink-text);
+  opacity:.55;
+  line-height:1.5;
+}
+.form__status{
+  display:none;
+  padding:14px 16px;
+  background:oklch(0.32 0.04 145 / 0.25);
+  border-left:3px solid oklch(0.62 0.13 145);
+  font-family:"Inter",sans-serif;
+  font-size:0.92rem;
+  color:var(--paper);
+}
+.form__status.is-visible{display:block}
+.form__status.is-error{background:oklch(0.32 0.10 30 / 0.25);border-left-color:var(--ember)}
+.field--has-error input,.field--has-error select,.field--has-error textarea{border-color:var(--ember)}
+
+/* ====== FOOTER ====== */
+footer{
+  background:var(--ink);
+  color:var(--ink-text);
+  padding:88px 0 40px;
+}
+.foot__grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+  align-items:start;
+}
+@media (min-width:760px){.foot__grid{grid-template-columns:1.6fr 1fr 1fr}}
+.foot__brand .script{font-size:3.2rem;color:var(--paper);line-height:1;display:block}
+.foot__brand small{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.72rem;letter-spacing:0.34em;text-transform:uppercase;
+  color:var(--oak);display:block;margin-top:4px;
+}
+.foot__brand p{margin-top:20px;max-width:32ch;opacity:.7;font-size:0.95rem}
+.foot__col h4{
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--oak);font-weight:600;margin-bottom:16px;
+}
+.foot__col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot__col a{opacity:.75;transition:opacity .25s,color .25s;font-size:0.95rem}
+.foot__col a:hover{opacity:1;color:var(--ember)}
+.foot__bar{
+  margin-top:64px;
+  padding-top:24px;
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:"Inter Tight",sans-serif;
+  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+  opacity:.5;
+  flex-wrap:wrap;gap:16px;
+}
+
+/* ====== UTILITY ====== */
+.divider-band{
+  height:80px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.marquee{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.6rem;
+  color:var(--oak);
+  white-space:nowrap;
+  display:flex;gap:48px;
+  animation:marquee 36s linear infinite;
+}
+.marquee span{display:inline-flex;align-items:center;gap:48px}
+.marquee span::after{content:"✦";color:var(--ember);font-size:1rem}
+@keyframes marquee{
+  to{transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{animation:none}
+}
+
+::selection{background:var(--ember);color:var(--paper)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="nav__brand"><span class="script">Charlot</span></a>
+  <div class="nav__links">
+    <a href="#manifesto" data-i18n="nav.story">Storia</a>
+    <a href="#pizze" data-i18n="nav.pizze">Le Pizze</a>
+    <a href="#atelier" data-i18n="nav.atelier">L'Atelier</a>
+    <a href="#visit" data-i18n="nav.visit">Trovaci</a>
+  </div>
+  <div class="nav__right">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-toggle__btn is-active" data-lang="it" aria-pressed="true">IT</button>
+      <span class="lang-toggle__sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="#visit" class="nav__phone" data-i18n="nav.book" style="font-family:'Inter Tight';font-size:.78rem;letter-spacing:.18em">Prenota</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <span class="eyebrow on-ink hero__eyebrow" data-reveal data-i18n="hero.eyebrow">Praia a Mare · Calabria · Dal 2016</span>
+
+    <div class="hero__center" data-reveal>
+      <h1 class="hero__wordmark">Charlot</h1>
+      <span class="hero__sub" data-i18n="hero.sub">Artigiani della Pizza</span>
+      <p class="hero__tagline" data-i18n-html="hero.tagline">Tra tradizione e innovazione,<br>tra sapori e gusti contemporanei,<br>nasce una pizza gustosa, digeribile, di qualità.</p>
+      <div class="cta-row hero__cta">
+        <a href="#visit" class="cta cta--ember" data-i18n="hero.book">Prenota un tavolo</a>
+        <a href="https://qrmenu.amtdev.it/charlot" target="_blank" rel="noopener" class="cta cta--ghost on-ink" data-i18n="hero.menu">Sfoglia il menù</a>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <div class="hero__foot__phone">
+        <span data-i18n="hero.toBook">Per prenotare</span>
+        <strong>+39 340 829 2940</strong>
+      </div>
+      <div class="hero__foot__social">
+        <a href="https://www.instagram.com/charlot_artigiani_della_pizza/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/PizzeriaCharlot/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true" data-i18n="hero.scroll">Scorri ↓</div>
+</header>
+
+<!-- ===== MARQUEE ===== -->
+<div class="divider-band" aria-hidden="true">
+  <div class="marquee">
+    <span>Pollino Fior di Latte</span><span>Spianata Calabra</span><span>Peperoni Cruschi di Senise</span><span>Porchetta di Aieta</span><span>Bufala Campana DOP</span><span>San Marzano DOP</span><span>Tonno Callipo</span><span>Caciocavallo Silano</span>
+    <span>Pollino Fior di Latte</span><span>Spianata Calabra</span><span>Peperoni Cruschi di Senise</span><span>Porchetta di Aieta</span><span>Bufala Campana DOP</span><span>San Marzano DOP</span><span>Tonno Callipo</span><span>Caciocavallo Silano</span>
+  </div>
+</div>
+
+<!-- ===== MANIFESTO ===== -->
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <div class="manifesto__grid">
+      <div class="manifesto__quote-wrap" data-reveal>
+        <span class="eyebrow" style="margin-bottom:32px;display:inline-flex" data-i18n="manifesto.eyebrow">Manifesto</span>
+        <h2 class="manifesto__quote" data-i18n-html="manifesto.quote">Dietro un gesto semplice c'è lo studio, l'elaborazione, <span class="accent">la maestria dei veri artigiani.</span></h2>
+      </div>
+      <div class="manifesto__img" data-reveal>
+        <img src="assets/photos/05_re_charlot_2023-12-01.jpg" alt="Pizza Charlot — dettaglio artigianale" loading="lazy">
+        <span class="manifesto__img-caption" data-i18n="manifesto.caption">Calabria nel piatto</span>
+      </div>
+      <div class="manifesto__body" data-reveal>
+        <p data-i18n="manifesto.p1">Ogni impasto è il risultato di lievitazioni lunghe, materie prime calabresi e una ricerca quotidiana sull'abbinamento dei sapori.</p>
+        <p data-i18n="manifesto.p2">Il fior di latte arriva dal Pollino, il pomodoro è 100% italiano, i peperoni cruschi vengono da Senise, la porchetta da Aieta. Tutto ciò che mettiamo sulla pizza racconta un pezzo di Calabria.</p>
+        <dl class="manifesto__meta">
+          <div><dt data-i18n="manifesto.lievitazione">Lievitazione</dt><dd data-i18n="manifesto.lievitazione_v">48–72 ore</dd></div>
+          <div><dt data-i18n="manifesto.forno">Forno</dt><dd data-i18n="manifesto.forno_v">a legna</dd></div>
+          <div><dt data-i18n="manifesto.stile">Stile</dt><dd data-i18n="manifesto.stile_v">Contemporanea</dd></div>
+          <div><dt data-i18n="manifesto.awards">Riconoscimenti</dt><dd>50 Top Pizza</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PIZZE ===== -->
+<section class="pizze" id="pizze">
+  <div class="wrap">
+    <div class="pizze__head">
+      <div data-reveal>
+        <span class="eyebrow" style="margin-bottom:24px;display:inline-flex" data-i18n="pizze.eyebrow">Le Pizze d'Autore</span>
+        <h2 class="h1 pizze__title" data-i18n-html="pizze.title">Otto firme,<br>una sola Calabria.</h2>
+      </div>
+      <p class="pizze__intro" data-reveal data-i18n="pizze.intro">Una selezione di pizze nate dallo studio degli abbinamenti e dalla ricerca delle materie prime del territorio. Cambiano con la stagione, restano in firma.</p>
+      <a href="https://qrmenu.amtdev.it/charlot" target="_blank" rel="noopener" class="cta cta--ghost" data-reveal data-i18n="pizze.menu">Menù completo</a>
+    </div>
+
+    <div class="bento" data-reveal-stagger>
+
+      <article class="tile tile--hero">
+        <span class="tile__crown" data-i18n="pizze.signature">Signature</span>
+        <img class="tile__img" src="assets/photos/05_re_charlot_2023-12-01.jpg" alt="RE CHARLOT — fior di latte, bacon, cheddar, polpettine, burratina">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">RE CHARLOT</h3>
+          <p class="tile__desc" data-i18n="pizze.recharlot">Fior di latte del Pollino, bacon croccante, cheddar fuso, polpettine fritte ricetta Charlot, mini burratina.</p>
+        </div>
+      </article>
+
+      <article class="tile tile--wide">
+        <img class="tile__img" src="assets/photos/04_abracalabria_2023-12-03.jpg" alt="ABRACALABRIA — porchetta di Aieta, caciocavallo, mayo nduja">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">ABRACALABRIA</h3>
+          <p class="tile__desc" data-i18n="pizze.abracalabria">Fior di latte del Pollino, porchetta artigianale di Aieta, Caciocavallo Silano, patate dolci, mayo alla nduja, mini burratina.</p>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img class="tile__img" src="assets/photos/08_senise_2023-11-03.jpg" alt="SENISE — zucca, burrata, speck IGP, cruschi">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">SENISE</h3>
+          <p class="tile__desc" data-i18n="pizze.senise">Crema di zucca, cuor di burrata, speck di montagna IGP, peperoni cruschi di Senise, EVO.</p>
+        </div>
+      </article>
+
+      <article class="tile tile--wide">
+        <img class="tile__img" src="assets/photos/01_asparagus_2025-04-09.jpg" alt="ASPARAGUS — patate Silane, asparagi, stracciatella">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">ASPARAGUS</h3>
+          <p class="tile__desc" data-i18n="pizze.asparagus">Patate Silane al forno, fior di latte del Pollino, speck IGP, asparagi saltati, stracciatella di bufala, basilico.</p>
+        </div>
+      </article>
+
+      <article class="tile">
+        <img class="tile__img" src="assets/photos/11_tonnesca_2023-02-22.jpg" alt="TONNESCA — San Marzano DOP, tonno Callipo, capperi">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">TONNESCA</h3>
+          <p class="tile__desc" data-i18n="pizze.tonnesca">Pomodoro San Marzano DOP, filetto di tonno Callipo, capperi di Pantelleria, pomodorini gialli, olive nere, EVO.</p>
+        </div>
+      </article>
+
+      <article class="tile tile--wide">
+        <img class="tile__img" src="assets/photos/09_calabrese_2023-02-25.jpg" alt="CALABRESE — pomodoro, fior di latte, Spianata piccante">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">CALABRESE</h3>
+          <p class="tile__desc" data-i18n="pizze.calabrese">Pomodoro pelato 100% italiano, fior di latte del Pollino, Spianata Calabra piccante, basilico, EVO.</p>
+        </div>
+      </article>
+
+      <article class="tile tile--wide">
+        <img class="tile__img" src="assets/photos/10_croccocheddar_2023-02-24.jpg" alt="CROCCOCHEDDAR — salsiccia calabrese, cheddar, crocché">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">CROCCOCHEDDAR</h3>
+          <p class="tile__desc" data-i18n="pizze.crocco">Fior di latte del Pollino, salsiccia fresca calabrese, cheddar fuso, crocché di patate.</p>
+        </div>
+      </article>
+
+      <article class="tile tile--wide">
+        <img class="tile__img" src="assets/photos/12_bufala_a_mare_2022-05-14.jpg" alt="BUFALA A MARE — Bufala Campana DOP, EVO di Calabria">
+        <div class="tile__veil"></div>
+        <div class="tile__body">
+          <h3 class="tile__name">BUFALA A MARE</h3>
+          <p class="tile__desc" data-i18n="pizze.bufala">Pomodoro pelato italiano, mozzarella di Bufala Campana DOP, EVO di Calabria, basilico.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ATELIER ===== -->
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <div class="atelier__grid">
+      <div class="atelier__img" data-reveal>
+        <img src="assets/photos/02_new_look_2024-11-28.jpg" alt="L'Atelier di Charlot — sala restyling 2024 con pareti verde salvia, legno e luci calde">
+      </div>
+      <div class="atelier__body" data-reveal>
+        <span class="eyebrow" data-i18n="atelier.eyebrow">L'Atelier</span>
+        <h2 class="h1" data-i18n-html="atelier.title">Un nuovo abito,<br>la stessa <em style="color:var(--sage-2)">anima</em>.</h2>
+        <p data-i18n="atelier.p1">Nel 2024 abbiamo ridisegnato la sala: pareti verde salvia, lamelle di rovere chiaro, piante tropicali e una luce calda pensata per le cene lunghe. Lo spazio è cambiato, l'idea di pizza no.</p>
+        <p data-i18n="atelier.p2">Una sala che è anche un atelier: arrivi per mangiare, resti per il dettaglio.</p>
+        <div class="atelier__credit" data-i18n-html="atelier.credit">Interior design — <strong>Emanuele Tortorelli, Architetto</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AWARDS ===== -->
+<section class="awards" id="awards">
+  <div class="wrap">
+    <div class="awards__head" data-reveal>
+      <span class="eyebrow on-ink" data-i18n="awards.eyebrow">Riconoscimenti</span>
+      <h2 class="h1" data-i18n-html="awards.title">Premiati da chi <em>conta</em>.</h2>
+    </div>
+    <div class="awards__grid" data-reveal-stagger>
+      <div class="stat">
+        <span class="stat__num"><span class="counter" data-count="50">50</span><span class="suffix">Top Pizza</span></span>
+        <span class="stat__label" data-i18n="awards.s1l">Guida nazionale</span>
+        <span class="stat__sub" data-i18n="awards.s1s">selezione Italia · 2022→</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num"><span class="counter" data-count="98">98</span><span class="suffix">%</span></span>
+        <span class="stat__label" data-i18n="awards.s2l">Recensioni positive</span>
+        <span class="stat__sub" data-i18n="awards.s2s">su 233 valutazioni</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num"><span class="counter" data-count="9.9">9.9</span><span class="suffix">K</span></span>
+        <span class="stat__label" data-i18n="awards.s3l">Community Instagram</span>
+        <span class="stat__sub">@charlot_artigiani_della_pizza</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit__grid">
+      <div class="visit__info" data-reveal>
+        <span class="eyebrow" data-i18n="visit.eyebrow">Vieni a trovarci</span>
+        <h2 class="visit__address">
+          <a href="https://maps.google.com/maps?q=Via+C.+Colombo+44-46%2C+Praia+a+Mare%2C+Italy" target="_blank" rel="noopener">Via Cristoforo Colombo 44–46<br>Praia a Mare (CS), 87028</a>
+        </h2>
+        <dl class="visit__details">
+          <div>
+            <dt data-i18n="visit.phone">Telefono</dt>
+            <dd><a href="tel:+393408292940">+39 340 829 2940</a></dd>
+          </div>
+          <div>
+            <dt data-i18n="visit.email">Email</dt>
+            <dd><a href="mailto:charlotartigianidellapizza@gmail.com" data-i18n="visit.writeUs">scrivici</a></dd>
+          </div>
+          <div>
+            <dt data-i18n="visit.hours">Apertura</dt>
+            <dd data-i18n="visit.hoursV">Cena · dalle 19:30</dd>
+          </div>
+          <div>
+            <dt data-i18n="visit.service">Servizio</dt>
+            <dd data-i18n="visit.serviceV">Sala · Take away · Dehor</dd>
+          </div>
+        </dl>
+        <div class="visit__cta">
+          <a href="tel:+393408292940" class="cta cta--ember" data-i18n="visit.callBook">Chiama per prenotare</a>
+          <a href="https://qrmenu.amtdev.it/charlot" target="_blank" rel="noopener" class="cta cta--ghost" data-i18n="visit.openMenu">Apri il menù online</a>
+        </div>
+      </div>
+      <form class="form" id="bookingForm" data-reveal novalidate>
+        <div class="form__head">
+          <span class="eyebrow on-ink" style="color:var(--oak)" data-i18n="form.eyebrow">Prenota un tavolo</span>
+          <h3 class="form__title" data-i18n-html="form.title">Riserva il tuo <em>tavolo</em>.</h3>
+          <p class="form__sub" data-i18n="form.sub">Cena dalle 19:30. Confermiamo la prenotazione via WhatsApp o telefono entro 2 ore.</p>
+        </div>
+        <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+        <div class="form__grid">
+          <div class="field form__row--full">
+            <label for="f-name" data-i18n="form.name">Nome e cognome</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="form.phone">Telefono</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+39 ...">
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n-html="form.emailLabel">Email <span style="opacity:.5">(opzionale)</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="f-date" data-i18n="form.date">Data</label>
+            <input type="date" id="f-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="f-time" data-i18n="form.time">Orario</label>
+            <select id="f-time" name="time" required>
+              <option value="">—</option>
+              <option value="19:30">19:30</option>
+              <option value="19:45">19:45</option>
+              <option value="20:00">20:00</option>
+              <option value="20:15">20:15</option>
+              <option value="20:30">20:30</option>
+              <option value="20:45">20:45</option>
+              <option value="21:00">21:00</option>
+              <option value="21:15">21:15</option>
+              <option value="21:30">21:30</option>
+              <option value="21:45">21:45</option>
+              <option value="22:00">22:00</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-guests" data-i18n="form.guests">Coperti</label>
+            <select id="f-guests" name="guests" required>
+              <option value="">—</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option value="9+" data-i18n="form.guestsMany">9 o più</option>
+            </select>
+          </div>
+          <div class="field form__row--full">
+            <label for="f-notes" data-i18n-html="form.notesLabel">Note <span style="opacity:.5">(opzionale)</span></label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder=""></textarea>
+          </div>
+        </div>
+        <div class="form__actions">
+          <button type="submit" class="cta cta--ember" style="border:0;cursor:pointer" data-i18n="form.submit">Invia richiesta</button>
+          <p class="form__notice" data-i18n-html="form.notice">Premendo "invia" si apre l'app email predefinita con la richiesta precompilata. In alternativa <a href="tel:+393408292940" style="color:var(--paper);border-bottom:1px solid var(--hairline)">chiama il +39 340 829 2940</a>.</p>
+        </div>
+      </form>
+    </div>
+    <div class="visit__map" data-reveal>
+      <iframe loading="lazy" title="Charlot Artigiani della Pizza — Praia a Mare"
+        src="https://www.google.com/maps?q=Via+C.+Colombo+44,+Praia+a+Mare,+CS,+Italy&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <span class="script">Charlot</span>
+        <small data-i18n="hero.sub">Artigiani della Pizza</small>
+        <p data-i18n="footer.tagline">Pizzeria contemporanea a Praia a Mare. Tra Pollino e Tirreno, dal 2016.</p>
+      </div>
+      <div class="foot__col">
+        <h4 data-i18n="footer.local">Locale</h4>
+        <ul>
+          <li><a href="https://maps.google.com/maps?q=Via+C.+Colombo+44-46%2C+Praia+a+Mare%2C+Italy" target="_blank" rel="noopener">Via C. Colombo 44–46</a></li>
+          <li><a href="tel:+393408292940">+39 340 829 2940</a></li>
+          <li><a href="mailto:charlotartigianidellapizza@gmail.com" data-i18n="footer.writeUs">Scrivici</a></li>
+          <li><a href="https://qrmenu.amtdev.it/charlot" target="_blank" rel="noopener" data-i18n="footer.menu">Menù online</a></li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <h4 data-i18n="footer.follow">Seguici</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/charlot_artigiani_della_pizza/" target="_blank" rel="noopener">Instagram · 9.9K</a></li>
+          <li><a href="https://www.facebook.com/PizzeriaCharlot/" target="_blank" rel="noopener">Facebook · 3.3K</a></li>
+          <li><a href="https://www.50toppizza.it/referenza/charlot-artigiani-della-pizza-2022/" target="_blank" rel="noopener">50 Top Pizza</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>© <span id="year"></span> Charlot Artigiani della Pizza · P.IVA — VAT</span>
+      <span>Praia a Mare · Calabria · Italia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// remove no-js flag so reveal CSS takes effect
+document.documentElement.classList.remove('no-js');
+// year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach(el => io.observe(el));
+
+// QA / screenshot bypass — show all reveals if ?qa=1
+if (location.search.includes('qa=1')){
+  document.querySelectorAll('[data-reveal],[data-reveal-stagger]').forEach(e=>e.classList.add('is-in'));
+}
+
+// ====== I18N ======
+const DICT = {
+  it: {
+    "nav.story":"Storia","nav.pizze":"Le Pizze","nav.atelier":"L'Atelier","nav.visit":"Trovaci","nav.book":"Prenota",
+    "hero.eyebrow":"Praia a Mare · Calabria · Dal 2016",
+    "hero.sub":"Artigiani della Pizza",
+    "hero.tagline":"Tra tradizione e innovazione,<br>tra sapori e gusti contemporanei,<br>nasce una pizza gustosa, digeribile, di qualità.",
+    "hero.book":"Prenota un tavolo","hero.menu":"Sfoglia il menù",
+    "hero.toBook":"Per prenotare","hero.scroll":"Scorri ↓",
+    "manifesto.eyebrow":"Manifesto",
+    "manifesto.quote":"Dietro un gesto semplice c'è lo studio, l'elaborazione, <span class=\"accent\">la maestria dei veri artigiani.</span>",
+    "manifesto.caption":"Calabria nel piatto",
+    "manifesto.p1":"Ogni impasto è il risultato di lievitazioni lunghe, materie prime calabresi e una ricerca quotidiana sull'abbinamento dei sapori.",
+    "manifesto.p2":"Il fior di latte arriva dal Pollino, il pomodoro è 100% italiano, i peperoni cruschi vengono da Senise, la porchetta da Aieta. Tutto ciò che mettiamo sulla pizza racconta un pezzo di Calabria.",
+    "manifesto.lievitazione":"Lievitazione","manifesto.lievitazione_v":"48–72 ore",
+    "manifesto.forno":"Forno","manifesto.forno_v":"a legna",
+    "manifesto.stile":"Stile","manifesto.stile_v":"Contemporanea",
+    "manifesto.awards":"Riconoscimenti",
+    "pizze.eyebrow":"Le Pizze d'Autore",
+    "pizze.title":"Otto firme,<br>una sola Calabria.",
+    "pizze.intro":"Una selezione di pizze nate dallo studio degli abbinamenti e dalla ricerca delle materie prime del territorio. Cambiano con la stagione, restano in firma.",
+    "pizze.menu":"Menù completo","pizze.signature":"Signature",
+    "pizze.recharlot":"Fior di latte del Pollino, bacon croccante, cheddar fuso, polpettine fritte ricetta Charlot, mini burratina.",
+    "pizze.abracalabria":"Fior di latte del Pollino, porchetta artigianale di Aieta, Caciocavallo Silano, patate dolci, mayo alla nduja, mini burratina.",
+    "pizze.senise":"Crema di zucca, cuor di burrata, speck di montagna IGP, peperoni cruschi di Senise, EVO.",
+    "pizze.asparagus":"Patate Silane al forno, fior di latte del Pollino, speck IGP, asparagi saltati, stracciatella di bufala, basilico.",
+    "pizze.calabrese":"Pomodoro pelato 100% italiano, fior di latte del Pollino, Spianata Calabra piccante, basilico, EVO.",
+    "pizze.crocco":"Fior di latte del Pollino, salsiccia fresca calabrese, cheddar fuso, crocché di patate.",
+    "pizze.tonnesca":"Pomodoro San Marzano DOP, filetto di tonno Callipo, capperi di Pantelleria, pomodorini gialli, olive nere, EVO.",
+    "pizze.bufala":"Pomodoro pelato italiano, mozzarella di Bufala Campana DOP, EVO di Calabria, basilico.",
+    "atelier.eyebrow":"L'Atelier",
+    "atelier.title":"Un nuovo abito,<br>la stessa <em style=\"color:var(--sage-2)\">anima</em>.",
+    "atelier.p1":"Nel 2024 abbiamo ridisegnato la sala: pareti verde salvia, lamelle di rovere chiaro, piante tropicali e una luce calda pensata per le cene lunghe. Lo spazio è cambiato, l'idea di pizza no.",
+    "atelier.p2":"Una sala che è anche un atelier: arrivi per mangiare, resti per il dettaglio.",
+    "atelier.credit":"Interior design — <strong>Emanuele Tortorelli, Architetto</strong>",
+    "awards.eyebrow":"Riconoscimenti",
+    "awards.title":"Premiati da chi <em>conta</em>.",
+    "awards.s1l":"Guida nazionale","awards.s1s":"selezione Italia · 2022→",
+    "awards.s2l":"Recensioni positive","awards.s2s":"su 233 valutazioni",
+    "awards.s3l":"Community Instagram",
+    "visit.eyebrow":"Vieni a trovarci",
+    "visit.phone":"Telefono","visit.email":"Email","visit.writeUs":"scrivici",
+    "visit.hours":"Apertura","visit.hoursV":"Cena · dalle 19:30",
+    "visit.service":"Servizio","visit.serviceV":"Sala · Take away · Dehor",
+    "visit.callBook":"Chiama per prenotare","visit.openMenu":"Apri il menù online",
+    "form.eyebrow":"Prenota un tavolo",
+    "form.title":"Riserva il tuo <em>tavolo</em>.",
+    "form.sub":"Cena dalle 19:30. Confermiamo la prenotazione via WhatsApp o telefono entro 2 ore.",
+    "form.name":"Nome e cognome","form.phone":"Telefono",
+    "form.emailLabel":"Email <span style=\"opacity:.5\">(opzionale)</span>",
+    "form.date":"Data","form.time":"Orario","form.guests":"Coperti","form.guestsMany":"9 o più",
+    "form.notesLabel":"Note <span style=\"opacity:.5\">(opzionale)</span>","form.submit":"Invia richiesta",
+    "form.notice":"Premendo \"invia\" si apre l'app email predefinita con la richiesta precompilata. In alternativa <a href=\"tel:+393408292940\" style=\"color:var(--paper);border-bottom:1px solid var(--hairline)\">chiama il +39 340 829 2940</a>.",
+    "form.error":"Compila tutti i campi obbligatori.",
+    "form.success":"Richiesta pronta. Controlla l'app email e invia la mail per confermare.",
+    "footer.tagline":"Pizzeria contemporanea a Praia a Mare. Tra Pollino e Tirreno, dal 2016.",
+    "footer.local":"Locale","footer.writeUs":"Scrivici","footer.menu":"Menù online","footer.follow":"Seguici",
+  },
+  en: {
+    "nav.story":"Story","nav.pizze":"The Pizzas","nav.atelier":"The Atelier","nav.visit":"Find Us","nav.book":"Book",
+    "hero.eyebrow":"Praia a Mare · Calabria · Since 2016",
+    "hero.sub":"Artisans of the Pizza",
+    "hero.tagline":"Between tradition and innovation,<br>between flavours and contemporary tastes,<br>a tasty, digestible, quality pizza is born.",
+    "hero.book":"Book a table","hero.menu":"Browse the menu",
+    "hero.toBook":"To book","hero.scroll":"Scroll ↓",
+    "manifesto.eyebrow":"Manifesto",
+    "manifesto.quote":"Behind a simple gesture lies study, refinement, <span class=\"accent\">the mastery of true artisans.</span>",
+    "manifesto.caption":"Calabria on the plate",
+    "manifesto.p1":"Every dough is the result of long fermentations, Calabrian raw materials and a daily search for flavour pairings.",
+    "manifesto.p2":"The fior di latte comes from Pollino, the tomato is 100% Italian, the crusco peppers come from Senise, the porchetta from Aieta. Everything we put on the pizza tells a piece of Calabria.",
+    "manifesto.lievitazione":"Fermentation","manifesto.lievitazione_v":"48–72 hours",
+    "manifesto.forno":"Oven","manifesto.forno_v":"Wood-fired",
+    "manifesto.stile":"Style","manifesto.stile_v":"Contemporary",
+    "manifesto.awards":"Awards",
+    "pizze.eyebrow":"Signature Pizzas",
+    "pizze.title":"Eight signatures,<br>one Calabria.",
+    "pizze.intro":"A selection of pizzas born from the study of pairings and the search for local raw materials. They change with the season, they stay in the signature.",
+    "pizze.menu":"Full menu","pizze.signature":"Signature",
+    "pizze.recharlot":"Pollino fior di latte, crispy bacon, melted cheddar, fried Charlot meatballs, mini burrata.",
+    "pizze.abracalabria":"Pollino fior di latte, artisan porchetta from Aieta, Caciocavallo Silano, sweet potatoes, nduja mayo, mini burrata.",
+    "pizze.senise":"Pumpkin cream, burrata heart, IGP mountain speck, crusco peppers from Senise, EVO.",
+    "pizze.asparagus":"Roasted Silane potatoes, Pollino fior di latte, IGP speck, sautéed asparagus, buffalo stracciatella, basil.",
+    "pizze.calabrese":"100% Italian peeled tomato, Pollino fior di latte, spicy Calabrian Spianata, basil, EVO.",
+    "pizze.crocco":"Pollino fior di latte, fresh Calabrian sausage, melted cheddar, potato croquettes.",
+    "pizze.tonnesca":"San Marzano DOP tomato, Callipo tuna fillet, Pantelleria capers, yellow cherry tomatoes, black olives, EVO.",
+    "pizze.bufala":"Italian peeled tomato, Buffalo Mozzarella DOP, Calabrian EVO, basil.",
+    "atelier.eyebrow":"The Atelier",
+    "atelier.title":"A new dress,<br>the same <em style=\"color:var(--sage-2)\">soul</em>.",
+    "atelier.p1":"In 2024 we redesigned the dining room: sage green walls, light oak slats, tropical plants and warm lighting designed for long dinners. The space has changed, the idea of pizza hasn't.",
+    "atelier.p2":"A dining room that is also an atelier: you come to eat, you stay for the detail.",
+    "atelier.credit":"Interior design — <strong>Emanuele Tortorelli, Architect</strong>",
+    "awards.eyebrow":"Awards",
+    "awards.title":"Recognized by those who <em>matter</em>.",
+    "awards.s1l":"National guide","awards.s1s":"Italy selection · 2022→",
+    "awards.s2l":"Positive reviews","awards.s2s":"on 233 ratings",
+    "awards.s3l":"Instagram community",
+    "visit.eyebrow":"Come visit us",
+    "visit.phone":"Phone","visit.email":"Email","visit.writeUs":"write us",
+    "visit.hours":"Opening","visit.hoursV":"Dinner · from 7:30 pm",
+    "visit.service":"Service","visit.serviceV":"Dine-in · Take away · Outdoor",
+    "visit.callBook":"Call to book","visit.openMenu":"Open the online menu",
+    "form.eyebrow":"Book a table",
+    "form.title":"Reserve your <em>table</em>.",
+    "form.sub":"Dinner from 7:30 pm. We confirm the booking by WhatsApp or phone within 2 hours.",
+    "form.name":"Full name","form.phone":"Phone",
+    "form.emailLabel":"Email <span style=\"opacity:.5\">(optional)</span>",
+    "form.date":"Date","form.time":"Time","form.guests":"Guests","form.guestsMany":"9 or more",
+    "form.notesLabel":"Notes <span style=\"opacity:.5\">(optional)</span>","form.submit":"Send request",
+    "form.notice":"Pressing \"send\" opens your default mail app with the request pre-filled. Alternatively <a href=\"tel:+393408292940\" style=\"color:var(--paper);border-bottom:1px solid var(--hairline)\">call +39 340 829 2940</a>.",
+    "form.error":"Please fill in all required fields.",
+    "form.success":"Request ready. Check your mail app and send the email to confirm.",
+    "footer.tagline":"Contemporary pizzeria in Praia a Mare. Between Pollino and Tyrrhenian, since 2016.",
+    "footer.local":"Place","footer.writeUs":"Write us","footer.menu":"Online menu","footer.follow":"Follow us",
+  }
+};
+
+const I18N = (function(){
+  let lang = (localStorage.getItem('charlot.lang')
+              || (navigator.language||'it').slice(0,2).toLowerCase());
+  if (!DICT[lang]) lang = 'it';
+
+  function t(key){ return (DICT[lang] && DICT[lang][key]) || (DICT.it[key] || key); }
+
+  // Trusted-HTML setter: parses our own dict strings via DOMParser, copies nodes.
+  // DICT is hardcoded in this file (no user input), so this is safe.
+  function setTrustedMarkup(el, markup){
+    const doc = new DOMParser().parseFromString('<root>'+markup+'</root>', 'text/html');
+    const root = doc.body.firstElementChild;
+    el.replaceChildren(...root.childNodes);
+  }
+
+  function apply(){
+    document.documentElement.lang = lang;
+    document.title = (lang === 'en')
+      ? "Charlot — Artisans of the Pizza · Praia a Mare"
+      : "Charlot — Artigiani della Pizza · Praia a Mare";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.content = (lang === 'en')
+      ? "Gourmet pizzeria in Praia a Mare. Between tradition and innovation, Calabrian raw materials, recognized by 50 Top Pizza."
+      : "Pizzeria gourmet a Praia a Mare. Tra tradizione e innovazione, materie prime calabresi, riconosciuta da 50 Top Pizza.";
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const v = t(key);
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      const v = t(key);
+      if (v != null) setTrustedMarkup(el, v);
+    });
+    document.querySelectorAll('.lang-toggle__btn').forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function set(newLang){
+    if (!DICT[newLang] || newLang === lang) return;
+    lang = newLang;
+    localStorage.setItem('charlot.lang', lang);
+    apply();
+  }
+
+  document.querySelectorAll('.lang-toggle__btn').forEach(b => {
+    b.addEventListener('click', () => set(b.dataset.lang));
+  });
+
+  apply();
+  return { t, set, get lang(){ return lang; } };
+})();
+window.I18N = I18N;
+
+// booking form
+(function(){
+  const form = document.getElementById('bookingForm');
+  if (!form) return;
+  const dateInput = form.querySelector('#f-date');
+  const today = new Date();
+  const iso = today.toISOString().slice(0,10);
+  dateInput.min = iso;
+  dateInput.value = iso;
+  const status = document.getElementById('formStatus');
+
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    status.classList.remove('is-visible','is-error');
+    form.querySelectorAll('.field--has-error').forEach(f=>f.classList.remove('field--has-error'));
+    const t = (window.I18N && window.I18N.t) || ((k) => k);
+
+    const data = {
+      name:   form.name.value.trim(),
+      phone:  form.phone.value.trim(),
+      email:  form.email.value.trim(),
+      date:   form.date.value,
+      time:   form.time.value,
+      guests: form.guests.value,
+      notes:  form.notes.value.trim(),
+    };
+
+    const missing = [];
+    if (!data.name)   { missing.push('name');   form.name.closest('.field').classList.add('field--has-error'); }
+    if (!data.phone)  { missing.push('phone');  form.phone.closest('.field').classList.add('field--has-error'); }
+    if (!data.date)   { missing.push('date');   form.date.closest('.field').classList.add('field--has-error'); }
+    if (!data.time)   { missing.push('time');   form.time.closest('.field').classList.add('field--has-error'); }
+    if (!data.guests) { missing.push('guests'); form.guests.closest('.field').classList.add('field--has-error'); }
+
+    if (missing.length){
+      status.textContent = t('form.error');
+      status.classList.add('is-visible','is-error');
+      return;
+    }
+
+    const lang = (document.documentElement.lang || 'it').toLowerCase();
+    const labels = (lang === 'en')
+      ? { subj:'New booking request', name:'Name', phone:'Phone', email:'Email', date:'Date', time:'Time', guests:'Guests', notes:'Notes' }
+      : { subj:'Richiesta prenotazione', name:'Nome', phone:'Telefono', email:'Email', date:'Data', time:'Orario', guests:'Coperti', notes:'Note' };
+
+    const body =
+      labels.name+': '+data.name+'\n'+
+      labels.phone+': '+data.phone+'\n'+
+      (data.email ? labels.email+': '+data.email+'\n' : '')+
+      labels.date+': '+data.date+'\n'+
+      labels.time+': '+data.time+'\n'+
+      labels.guests+': '+data.guests+'\n'+
+      (data.notes ? '\n'+labels.notes+':\n'+data.notes : '');
+
+    const mailto = 'mailto:charlotartigianidellapizza@gmail.com'
+      + '?subject=' + encodeURIComponent(labels.subj + ' — ' + data.name)
+      + '&body=' + encodeURIComponent(body);
+
+    window.location.href = mailto;
+
+    status.textContent = t('form.success');
+    status.classList.add('is-visible');
+  });
+})();
+
+// awards counters — start at 0 only when entering viewport, then animate to data-count
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.count);
+    const decimals = target % 1 !== 0 ? 1 : 0;
+    if (reducedMotion){
+      el.textContent = decimals ? target.toFixed(1) : target;
+      counterIO.unobserve(el);
+      return;
+    }
+    const duration = 1400;
+    const start = performance.now();
+    el.textContent = '0';
+    const animate = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 4);
+      const v = target * eased;
+      el.textContent = decimals ? v.toFixed(1) : Math.round(v);
+      if (t < 1) requestAnimationFrame(animate);
+      else el.textContent = decimals ? target.toFixed(1) : target;
+    };
+    requestAnimationFrame(animate);
+    counterIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterIO.observe(el));
+
+// hide nav on scroll down, show on scroll up
+let lastY = 0;
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 100 && y > lastY) nav.style.transform = 'translateY(-110%)';
+  else nav.style.transform = 'translateY(0)';
+  lastY = y;
+}, { passive: true });
+nav.style.transition = (nav.style.transition || '') + ',transform .35s cubic-bezier(0.16,1,0.3,1)';
+</script>
+
+</body>
+</html>
